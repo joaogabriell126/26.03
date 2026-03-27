@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="experience-shell">
+        <section class="intro-screen" id="intro-screen" aria-labelledby="intro-title">
+            <div class="intro-panel">
+                <p class="intro-overline">Biblioteca Particular</p>
+                <h1 class="intro-title" id="intro-title">Clique no livro correto</h1>
+                <p class="intro-subtitle">
+                    Entre tantos capítulos, só um volume leva direto até a nossa história.
+                </p>
+
+                <div class="bookshelf" aria-label="Estante com vários livros">
+                    <div class="shelf-row">
+                        <button class="shelf-book" type="button" style="--book-height: 152px; --book-fill: linear-gradient(180deg, #254c5a 0%, #18313d 100%);">
+                            <span>Versos</span>
+                        </button>
+                        <button class="shelf-book" type="button" style="--book-height: 174px; --book-fill: linear-gradient(180deg, #6b4a2d 0%, #452a18 100%);">
+                            <span>Mapas</span>
+                        </button>
+                        <button class="shelf-book" type="button" style="--book-height: 162px; --book-fill: linear-gradient(180deg, #35523b 0%, #203224 100%);">
+                            <span>Cartas</span>
+                        </button>
+                        <button class="shelf-book" type="button" style="--book-height: 182px; --book-fill: linear-gradient(180deg, #4a3c6e 0%, #2b2043 100%);">
+                            <span>Sonhos</span>
+                        </button>
+                        <button class="shelf-book" type="button" style="--book-height: 144px; --book-fill: linear-gradient(180deg, #6a5a2a 0%, #403516 100%);">
+                            <span>Promessas</span>
+                        </button>
+                    </div>
+
+                    <div class="shelf-row">
+                        <button class="shelf-book" type="button" style="--book-height: 166px; --book-fill: linear-gradient(180deg, #5b324b 0%, #341b2c 100%);">
+                            <span>Lembranças</span>
+                        </button>
+                        <button class="shelf-book shelf-book-correct" id="correct-book" type="button" data-correct="true" style="--book-height: 188px;">
+                            <span>Para Malu</span>
+                        </button>
+                        <button class="shelf-book" type="button" style="--book-height: 156px; --book-fill: linear-gradient(180deg, #3d5c6f 0%, #223845 100%);">
+                            <span>Aurora</span>
+                        </button>
+                        <button class="shelf-book" type="button" style="--book-height: 178px; --book-fill: linear-gradient(180deg, #734132 0%, #442116 100%);">
+                            <span>Destinos</span>
+                        </button>
+                        <button class="shelf-book" type="button" style="--book-height: 148px; --book-fill: linear-gradient(180deg, #4a5a24 0%, #283111 100%);">
+                            <span>Segredos</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="intro-feedback" id="intro-feedback">Escolha o volume certo para começar a leitura.</p>
+            </div>
+        </section>
+
+        <section class="book-stage" id="book-stage">
+            <div class="book-container" id="book-container">
+                <div class="book" id="book">
+                    
+                    <div class="page book-cover" id="page-1" style="z-index: 5;">
+                        <div class="page-content cover-content">
+                            <div class="cover-inner-frame">
+                                <p class="cover-overline">Edição Especial</p>
+                                <div class="cover-title-block">
+                                    <h1>Para Malu</h1>
+                                    <p class="cover-subtitle">Crônicas do nosso amor</p>
+                                </div>
+                                <div class="cover-counter-box">
+                                    <span class="cover-counter-label">Celebrando</span>
+                                    <div class="counter">
+                                        <span class="highlight">1</span> Ano e <span class="highlight">5</span> Meses
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-cover" onclick="nextPage(1)">Abrir o Livro</button>
+                        </div>
+                    </div>
+
+                    <div class="page" id="page-2" style="z-index: 4;">
+                        <div class="page-content">
+                            <button class="btn-back" onclick="prevPage(2)">⮌ Voltar</button>
+                            <h2>Pequeno Teste</h2>
+                            <p>Para provar que é você mesma, responda: Qual é uma das músicas que marcou o nosso início de relacionamento?</p>
+                            <input type="text" id="quiz-answer" placeholder="Sua resposta..." class="input-field">
+                            <button class="btn" onclick="checkQuiz()">Verificar</button>
+                            <p id="quiz-feedback" class="feedback-msg"></p>
+                            
+                            <button class="btn btn-next hidden" id="btn-next-2" type="button" aria-label="Avançar para a próxima página" onclick="nextPage(2)"></button>
+                        </div>
+                    </div>
+
+                    <div class="page maze-page" id="page-3" style="z-index: 3;">
+                        <div class="page-content maze-content">
+                            <button class="btn-back" onclick="prevPage(3)">⮌ Voltar</button>
+                            <h2>Labirinto Perigoso</h2>
+                            <div class="maze-wrapper">
+                                <div class="maze-character rescue-character">
+                                    <div class="speech-bubble speech-left">já tô indo</div>
+                                    <div class="stick-figure stick-hero">
+                                        <span class="figure-head"></span>
+                                        <span class="figure-body"></span>
+                                        <span class="figure-arm arm-left"></span>
+                                        <span class="figure-arm arm-right raised"></span>
+                                        <span class="figure-leg leg-left"></span>
+                                        <span class="figure-leg leg-right"></span>
+                                    </div>
+                                </div>
+
+                                <div class="maze-stage">
+                                    <div class="maze-status" id="maze-status">Passe o dedo ou o mouse do INICIO até ela sem sair do caminho.</div>
+                                    <svg class="maze-board" id="maze-board" viewBox="0 0 320 360" aria-label="Labirinto perigoso">
+                                        <rect class="maze-board-bg" x="0" y="0" width="320" height="360" rx="30"></rect>
+                                        <path class="maze-crack" d="M34 52 L72 74 L55 102 L98 132 L80 168"></path>
+                                        <path class="maze-crack" d="M248 42 L220 76 L248 116 L206 160"></path>
+                                        <path class="maze-crack" d="M256 244 L218 270 L240 308 L192 330"></path>
+                                        <polyline class="maze-false-trail" points="92,254 92,162 38,162"></polyline>
+                                        <polyline class="maze-false-trail" points="152,324 236,324"></polyline>
+                                        <polyline class="maze-false-trail" points="220,198 298,198"></polyline>
+                                        <polyline class="maze-false-trail" points="236,92 170,92 170,36"></polyline>
+                                        <polyline class="maze-path-glow" points="30,316 30,254 92,254 92,324 152,324 152,198 220,198 220,286 278,286 278,154 236,154 236,92 290,92 290,42"></polyline>
+                                        <polyline id="maze-path-base" class="maze-path-base" points="30,316 30,254 92,254 92,324 152,324 152,198 220,198 220,286 278,286 278,154 236,154 236,92 290,92 290,42"></polyline>
+                                        <polyline id="maze-progress-line" class="maze-progress-line" points="30,316 30,254 92,254 92,324 152,324 152,198 220,198 220,286 278,286 278,154 236,154 236,92 290,92 290,42"></polyline>
+                                        <circle class="maze-node maze-start-node" cx="30" cy="316" r="14"></circle>
+                                        <circle class="maze-node maze-end-node" cx="290" cy="42" r="14"></circle>
+                                        <text class="maze-node-label" x="30" y="344">INICIO</text>
+                                        <text class="maze-node-label" x="290" y="20">ELA</text>
+                                    </svg>
+                                </div>
+
+                                <div class="maze-character crying-character">
+                                    <div class="speech-bubble speech-right">amor me ajuda</div>
+                                    <div class="stick-figure stick-crying">
+                                        <span class="figure-head"></span>
+                                        <span class="figure-body"></span>
+                                        <span class="figure-arm arm-left raised"></span>
+                                        <span class="figure-arm arm-right"></span>
+                                        <span class="figure-leg leg-left"></span>
+                                        <span class="figure-leg leg-right"></span>
+                                        <span class="figure-skirt"></span>
+                                        <span class="tear tear-left"></span>
+                                        <span class="tear tear-right"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-next hidden" id="btn-next-3" type="button" aria-label="Avançar para a próxima página" onclick="nextPage(3)"></button>
+                        </div>
+                    </div>
+
+                    <div class="page" id="page-4" style="z-index: 2;">
+                        <div class="page-content center-content">
+                            <button class="btn-back" onclick="prevPage(4)">⮌ Voltar</button>
+                            <h2>Um motivo especial</h2>
+                            <div class="bilhete-box" id="bilhete-box">
+                                Clique no botão para tirar um bilhete!
+                            </div>
+                            <button class="btn" onclick="gerarBilhete()">Tirar Bilhete</button>
+                            <br><br>
+                            <button class="btn btn-next hidden" id="btn-next-4" type="button" aria-label="Avançar para a próxima página" onclick="nextPage(4)"></button>
+                        </div>
+                    </div>
+
+                    <div class="page" id="page-5" style="z-index: 1;">
+                        <div class="page-content contract-content">
+                            <h2>Renovação de Votos</h2>
+                            <p class="carta-texto">
+                                Meu amor, esses últimos 1 ano e 5 meses foram os melhores. 
+                                Escrevo isso para firmar nosso compromisso de continuarmos construindo nossa história juntos, com muito amor, paciência e parceria.
+                            </p>
+                            
+                            <div class="signatures">
+                                <label class="checkbox-container disabled">
+                                    <input type="checkbox" checked disabled>
+                                    <span class="checkmark"></span>
+                                    Jota
+                                </label>
+                                
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="malu-checkbox" onchange="toggleSignButton()">
+                                    <span class="checkmark"></span>
+                                    Malu
+                                </label>
+                            </div>
+
+                            <button class="btn disabled-btn" id="btn-assinar" disabled onclick="assinarContrato()">Aceitar e Renovar</button>
+                            
+                            <div id="success-msg" class="hidden">
+                                <h3>Contrato Renovado com Sucesso! Eu Te amo! ♥️ ⭐</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
